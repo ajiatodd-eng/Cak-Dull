@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F2A24">
+<meta name="description" content="Aplikasi kasir Warung Cak Dull">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>WARUNG CAK DULL</title>
+<style>
+:root{--forest:#0F2A24;--green:#173B32;--cream:#F2EEE3;--gold:#D8C28A;--sage:#8FA39B;--paper:#fbfaf6;--muted:#66756e;--red:#a84338;--line:#e4e1d8;--shadow:0 8px 24px rgba(15,42,36,.08)}
+*{box-sizing:border-box}body{margin:0;background:#eeeee8;color:var(--forest);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:15px}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:1100px;margin:auto;min-height:100vh;padding:0 14px 30px}
+header{background:var(--forest);color:var(--cream);margin:0 -14px 16px;padding:18px 18px 16px;border-radius:0 0 22px 22px}
+.topline{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.brand{font-size:20px;font-weight:850;letter-spacing:.7px}.sub{font-size:12px;color:#c4d0c8;margin-top:3px}.clock{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.clock small{display:block;color:#b8c8bf;font-weight:500;font-size:11px}
+.summary{display:flex;gap:9px;margin-top:15px}.sumchip{background:#21483d;border:1px solid #426456;border-radius:12px;padding:9px 12px;flex:1}.sumchip b{display:block;font-size:20px;color:var(--gold)}.sumchip span{font-size:11px;color:#d5ded8}
+nav{display:flex;gap:8px;margin:14px 0;position:sticky;top:0;z-index:5;background:#eeeee8;padding:4px 0 9px}
+.tab{flex:1;border:1px solid #d5d9d2;background:#f9f8f3;color:var(--forest);border-radius:12px;padding:12px 8px;font-weight:750}.tab.active{background:var(--green);color:var(--cream);border-color:var(--green)}
+.section-title{font-size:18px;font-weight:850;margin:15px 0 10px}.hint{font-size:12px;color:var(--muted);margin-top:-5px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.table-card,.order-card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.table-head,.order-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.table-name{font-size:17px;font-weight:850}.status{font-size:10px;font-weight:850;letter-spacing:.4px;padding:5px 8px;border-radius:30px;background:#e8ece8;color:#4e6258}.status.active{background:#f4e9c9;color:#765a19}.status.wait{background:#f5e3df;color:#963f34}
+.meta{font-size:12px;color:var(--muted);margin:9px 0}.money{font-weight:850;font-size:18px;font-variant-numeric:tabular-nums}.timer{font-size:12px;color:#6c7d73;font-variant-numeric:tabular-nums}.card-actions{display:flex;gap:7px;margin-top:12px}.btn{border:0;border-radius:11px;padding:11px 13px;font-weight:800}.primary{background:var(--green);color:white}.gold{background:var(--gold);color:var(--forest)}.light{background:#e9eee9;color:var(--forest)}.danger{background:#f5e5e1;color:#963f34}.small{padding:8px 10px;font-size:12px}.wide{width:100%}
+.hidden{display:none!important}.back{border:0;background:transparent;color:var(--green);font-weight:800;padding:8px 0;margin-bottom:4px}
+.detail-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}.detail-top h2{margin:0;font-size:20px}.people{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.people input{width:60px;padding:8px;border:1px solid var(--line);border-radius:9px;background:white}
+.catbar{display:flex;gap:7px;overflow:auto;padding:2px 0 10px}.cat{white-space:nowrap;border:1px solid #d5d9d2;background:white;color:var(--green);border-radius:30px;padding:9px 13px;font-size:12px;font-weight:800}.cat.active{background:var(--gold);border-color:var(--gold)}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.menu-item{border:1px solid var(--line);background:#fff;border-radius:13px;padding:12px;text-align:left;min-height:77px;color:var(--forest)}.menu-item b{display:block;font-size:14px;line-height:1.25}.menu-item span{display:block;margin-top:8px;font-weight:850;color:#63776c;font-size:13px}
+.order-layout{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}.order-list{display:flex;flex-direction:column;gap:8px}.order-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}.order-row:last-child{border:0}.item-name{font-weight:750;font-size:13px}.item-sub{font-size:11px;color:var(--muted);margin-top:3px}.qty{display:flex;align-items:center;gap:6px}.qty button{width:29px;height:29px;border:0;border-radius:9px;background:#e8eee9;color:var(--green);font-weight:900}.qty strong{min-width:18px;text-align:center}.remove{border:0;background:transparent;color:var(--red);font-size:18px;padding:2px 5px}
+.payment{background:var(--forest);color:var(--cream);border-radius:17px;padding:15px;margin-top:12px}.payment .total{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#d7e0da}.payment .total strong{font-size:25px;color:var(--gold)}.payment-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.payment label{display:block;font-size:11px;color:#c5d2ca;margin-bottom:5px}.payment input{width:100%;border:1px solid #527064;background:#f9faf6;color:var(--forest);border-radius:10px;padding:11px;font-weight:800}.balance{font-size:13px;margin-top:10px;color:#e4e9e3}.balance strong{color:var(--gold)}.payment-actions{display:flex;gap:8px;margin-top:13px}.payment-actions button{flex:1}
+.empty{padding:24px 12px;text-align:center;color:var(--muted);font-size:13px;background:#f7f6f1;border-radius:13px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(8,23,19,.62);z-index:20;display:grid;place-items:center;padding:18px}.modal{width:min(420px,100%);background:var(--paper);border-radius:18px;padding:20px;box-shadow:0 20px 70px #0004}.modal h3{margin:0 0 8px}.modal p{font-size:13px;line-height:1.5;color:var(--muted)}.modal-actions{display:flex;gap:8px;margin-top:16px}.modal-actions button{flex:1}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#122f27;color:white;padding:11px 16px;border-radius:30px;font-size:13px;z-index:30;box-shadow:var(--shadow);max-width:90%;text-align:center}
+footer{text-align:center;color:#89948e;font-size:11px;padding:24px 0 6px}
+@media(min-width:720px){.app{padding:0 22px 35px}header{margin:0 -22px 18px;padding:22px 26px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.order-layout{grid-template-columns:1.15fr .85fr}.payment{margin-top:0;align-self:start}.brand{font-size:23px}}
+@media(max-width:360px){.app{padding-left:10px;padding-right:10px}.grid{gap:7px}.table-card{padding:11px}.money{font-size:16px}.tab{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="topline"><div><div class="brand">WARUNG CAK DULL</div><div class="sub">Kasir sederhana · Cepat · Praktis</div></div><div class="clock"><span id="clock">--:--:--</span><small id="date">Memuat tanggal</small></div></div>
+ <div class="summary"><div class="sumchip"><b id="activeCount">0</b><span>Transaksi aktif</span></div><div class="sumchip"><b id="tableCount">0/5</b><span>Meja terisi</span></div><div class="sumchip"><b id="takeCount">0</b><span>Bungkus aktif</span></div></div>
+</header>
+<nav><button class="tab active" id="tabDine" onclick="showSection('dine')">🍽️ Makan di Tempat</button><button class="tab" id="tabTake" onclick="showSection('take')">🥡 Bungkus</button></nav>
+<main>
+<section id="dineSection"><div class="section-title">Meja makan</div><div class="hint">Pilih meja untuk membuka atau melanjutkan transaksi.</div><div class="grid" id="tables"></div></section>
+<section id="takeSection" class="hidden"><div class="section-title">Pesanan bungkus</div><div class="hint">Setiap pesanan memiliki nomor antrean sendiri.</div><button class="btn primary wide" onclick="createTakeaway()">＋ Buat pesanan bungkus baru</button><div class="section-title">Antrean aktif</div><div class="grid" id="takeList"></div></section>
+<section id="detailSection" class="hidden">
+ <button class="back" onclick="backToList()">← Kembali ke daftar</button>
+ <div class="detail-top"><h2 id="detailTitle">Meja 1</h2><div class="people" id="peopleWrap">Jumlah orang <input id="peopleInput" type="number" min="1" max="99" value="1" onchange="setPeople(this.value)"></div></div>
+ <div class="catbar"><button class="cat active" data-cat="Paket Nasi" onclick="setCategory('Paket Nasi')">🍚 Paket Nasi</button><button class="cat" data-cat="Lauk" onclick="setCategory('Lauk')">🍗 Lauk</button><button class="cat" data-cat="Minuman" onclick="setCategory('Minuman')">🥤 Minuman</button></div>
+ <div class="menu-grid" id="menuGrid"></div>
+ <div class="order-layout"><div class="panel"><div class="section-title" style="margin-top:0">Pesanan saat ini</div><div id="orderList" class="order-list"></div></div>
+ <div class="payment"><div class="total"><span>Total transaksi</span><strong id="total">Rp0</strong></div><div class="payment-grid"><div><label>Uang dibayarkan (Rp)</label><input id="paidInput" type="number" min="0" inputmode="numeric" placeholder="0" oninput="setPaid(this.value)"></div><div><label>Status pembayaran</label><div id="payStatus" style="font-weight:850;padding:11px 0;font-size:12px">BELUM BAYAR</div></div></div><div class="balance" id="balance">Masukkan pembayaran untuk melihat kekurangan.</div><div class="payment-actions"><button class="btn gold" id="closeBtn" onclick="requestClose()" disabled>✓ LUNAS</button><button class="btn danger" onclick="requestClear()">Kosongkan</button></div></div></div>
+</section>
+</main>
+<footer>WARUNG CAK DULL V2 · Data transaksi hanya tersimpan selama aplikasi terbuka</footer>
+</div>
+<div id="modalRoot"></div><div id="toast" class="toast hidden"></div>
+<script>
+const MENU=[
+ {name:'Nasi Bebek',price:20000,cat:'Paket Nasi'},{name:'Nasi Ayam Paha',price:18000,cat:'Paket Nasi'},{name:'Nasi Ayam Dada',price:20000,cat:'Paket Nasi'},{name:'Nasi Setengah',price:3000,cat:'Paket Nasi'},{name:'Nasi',price:6000,cat:'Paket Nasi'},
+ {name:'Bebek',price:15000,cat:'Lauk'},{name:'Ayam Paha',price:13000,cat:'Lauk'},{name:'Ayam Dada',price:15000,cat:'Lauk'},{name:'Hati Ampela',price:8000,cat:'Lauk'},{name:'Kepala Bebek',price:8000,cat:'Lauk'},
+ {name:'Es Jeruk',price:5000,cat:'Minuman'},{name:'Es Teh (Gelas)',price:3000,cat:'Minuman'},{name:'Es Teh Besar',price:5000,cat:'Minuman'}
+];
+const rupiah=n=>'Rp'+Math.max(0,Number(n)||0).toLocaleString('id-ID');
+const tables=Array.from({length:5},(_,i)=>({id:'M'+(i+1),name:'Meja '+(i+1),type:'dine',items:{},paid:0,people:1,started:null}));
+let takeaways=[],nextQueue=1,current=null,category='Paket Nasi',section='dine',modalAction=null,toastTimer=null;
+function newTx(id,name,type){return {id,name,type,items:{},paid:0,people:1,started:Date.now()};}
+function getTx(){if(!current)return null;return current.type==='dine'?tables.find(t=>t.id===current.id):takeaways.find(t=>t.id===current.id);}
+function txTotal(tx){return Object.entries(tx.items).reduce((s,[idx,q])=>s+MENU[+idx].price*q,0)}
+function txCount(tx){return Object.values(tx.items).reduce((a,b)=>a+b,0)}
+function fmtTimer(start){let sec=Math.max(0,Math.floor((Date.now()-start)/1000));let h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');return `${h}:${m}:${s}`}
+function status(tx){if(tx.paid<=0)return 'BELUM BAYAR';if(tx.paid<txTotal(tx))return 'BELUM LUNAS';return 'BELUM LUNAS'}
+function showSection(s){section=s;current=null;document.getElementById('detailSection').classList.add('hidden');document.getElementById('dineSection').classList.toggle('hidden',s!=='dine');document.getElementById('takeSection').classList.toggle('hidden',s!=='take');document.getElementById('tabDine').classList.toggle('active',s==='dine');document.getElementById('tabTake').classList.toggle('active',s==='take');renderAll()}
+function backToList(){showSection(section)}
+function renderAll(){renderTables();renderTakeaways();let active=tables.filter(t=>t.started).length+takeaways.length;document.getElementById('activeCount').textContent=active;document.getElementById('tableCount').textContent=tables.filter(t=>t.started).length+'/5';document.getElementById('takeCount').textContent=takeaways.length;if(current)renderDetail()}
+function renderTables(){document.getElementById('tables').innerHTML=tables.map(t=>{let active=!!t.started,total=txTotal(t),st=!active?'KOSONG':t.paid>=total&&total>0?'MENUNGGU PEMBAYARAN':'AKTIF';return `<article class="table-card"><div class="table-head"><div class="table-name">${t.name}</div><span class="status ${!active?'':st==='MENUNGGU PEMBAYARAN'?'wait':'active'}">${st}</span></div><div class="meta">${active?`${t.people} orang · ${txCount(t)} item`:'Belum ada transaksi'}</div><div class="money">${rupiah(total)}</div><div class="timer">${active?'⏱ '+fmtTimer(t.started):'Siap digunakan'}</div><div class="card-actions"><button class="btn ${active?'primary':'gold'} wide" onclick="openTable('${t.id}')">${active?'Buka transaksi':'Mulai transaksi'}</button></div></article>`}).join('')}
+function renderTakeaways(){let el=document.getElementById('takeList');if(!takeaways.length){el.innerHTML='<div class="empty" style="grid-column:1/-1">Belum ada pesanan bungkus aktif.</div>';return}el.innerHTML=takeaways.map(t=>{let total=txTotal(t);return `<article class="order-card"><div class="order-head"><b>${t.name}</b><span class="status ${t.paid>=total&&total>0?'wait':'active'}">${t.paid>=total&&total>0?'MENUNGGU PEMBAYARAN':status(t)}</span></div><div class="meta">${txCount(t)} item · ⏱ ${fmtTimer(t.started)}</div><div class="money">${rupiah(total)}</div><div class="card-actions"><button class="btn primary wide" onclick="openTake('${t.id}')">Buka pesanan</button></div></article>`}).join('')}
+function openTable(id){let t=tables.find(x=>x.id===id);if(!t.started)t.started=Date.now();current={id,type:'dine'};section='dine';openDetail()}
+function createTakeaway(){let id='B'+String(nextQueue++).padStart(3,'0');takeaways.push(newTx(id,id,'take'));current={id,type:'take'};section='take';openDetail()}
+function openTake(id){current={id,type:'take'};openDetail()}
+function openDetail(){document.getElementById('dineSection').classList.add('hidden');document.getElementById('takeSection').classList.add('hidden');document.getElementById('detailSection').classList.remove('hidden');document.getElementById('tabDine').classList.toggle('active',current.type==='dine');document.getElementById('tabTake').classList.toggle('active',current.type==='take');category='Paket Nasi';renderDetail()}
+function setCategory(c){category=c;document.querySelectorAll('.cat').forEach(b=>b.classList.toggle('active',b.dataset.cat===c));renderMenu()}
+function renderMenu(){document.getElementById('menuGrid').innerHTML=MENU.map((m,i)=>m.cat===category?`<button class="menu-item" onclick="addItem(${i})"><b>${m.name}</b><span>${rupiah(m.price)}　＋</span></button>`:'').join('')}
+function renderDetail(){let tx=getTx();if(!tx){backToList();return}document.getElementById('detailTitle').textContent=tx.name;document.getElementById('peopleWrap').classList.toggle('hidden',tx.type!=='dine');document.getElementById('peopleInput').value=tx.people;renderMenu();let list=document.getElementById('orderList');let keys=Object.keys(tx.items).filter(k=>tx.items[k]>0);if(!keys.length)list.innerHTML='<div class="empty">Belum ada menu. Tekan kartu menu untuk menambahkan pesanan.</div>';else list.innerHTML=keys.map(k=>{let m=MENU[+k],q=tx.items[k];return `<div class="order-row"><div><div class="item-name">${m.name}</div><div class="item-sub">${rupiah(m.price)} × ${q} = <b>${rupiah(m.price*q)}</b></div></div><div class="qty"><button onclick="changeQty(${k},-1)" aria-label="Kurangi">−</button><strong>${q}</strong><button onclick="changeQty(${k},1)" aria-label="Tambah">+</button><button class="remove" onclick="removeItem(${k})" aria-label="Hapus">×</button></div></div>`}).join('');let total=txTotal(tx),diff=total-tx.paid;document.getElementById('total').textContent=rupiah(total);document.getElementById('paidInput').value=tx.paid||'';document.getElementById('payStatus').textContent=status(tx);document.getElementById('balance').innerHTML=diff>0?`Kekurangan: <strong>${rupiah(diff)}</strong>`:total>0?`Kembalian: <strong>${rupiah(-diff)}</strong>`:'Masukkan pembayaran setelah pesanan dibuat.';document.getElementById('closeBtn').disabled=!(total>0&&tx.paid>=total);document.getElementById('closeBtn').textContent=total>0&&tx.paid>=total?'✓ LUNAS':'✓ LUNAS';}
+function addItem(i){let tx=getTx();if(!tx)return;tx.items[i]=(tx.items[i]||0)+1;renderAll()}
+function changeQty(i,d){let tx=getTx();if(!tx)return;tx.items[i]=Math.max(0,(tx.items[i]||0)+d);if(!tx.items[i])delete tx.items[i];renderAll()}
+function removeItem(i){let tx=getTx();if(!tx)return;delete tx.items[i];renderAll()}
+function setPaid(v){let tx=getTx();if(!tx)return;tx.paid=Math.max(0,Math.floor(Number(v)||0));let total=txTotal(tx),diff=total-tx.paid;document.getElementById('payStatus').textContent=status(tx);document.getElementById('balance').innerHTML=diff>0?`Kekurangan: <strong>${rupiah(diff)}</strong>`:total>0?`Kembalian: <strong>${rupiah(-diff)}</strong>`:'Masukkan pembayaran setelah pesanan dibuat.';document.getElementById('closeBtn').disabled=!(total>0&&tx.paid>=total);renderTables();renderTakeaways();updateSummary()}
+function updateSummary(){let active=tables.filter(t=>t.started).length+takeaways.length;document.getElementById('activeCount').textContent=active;document.getElementById('tableCount').textContent=tables.filter(t=>t.started).length+'/5';document.getElementById('takeCount').textContent=takeaways.length}
+function setPeople(v){let tx=getTx();if(tx&&tx.type==='dine')tx.people=Math.max(1,Math.min(99,Math.floor(Number(v)||1)));document.getElementById('peopleInput').value=tx.people}
+function requestClose(){let tx=getTx();if(!tx||!txTotal(tx)||tx.paid<txTotal(tx)){toast('Pembayaran belum mencukupi.');return}confirmDialog('Tutup transaksi?',`Pastikan pembayaran ${rupiah(tx.paid)} sudah diterima. Transaksi ${tx.name} akan ditutup dan tidak masuk riwayat.`,()=>{if(tx.type==='dine'){let idx=tables.findIndex(t=>t.id===tx.id);tables[idx]=newTx(tx.id,tx.name,'dine');tables[idx].started=null;}else takeaways=takeaways.filter(t=>t.id!==tx.id);current=null;document.getElementById('detailSection').classList.add('hidden');document.getElementById(section==='dine'?'dineSection':'takeSection').classList.remove('hidden');renderAll();toast('Transaksi berhasil ditutup.')})}
+function requestClear(){let tx=getTx();if(!tx)return;confirmDialog('Kosongkan transaksi?',`Pesanan dan data pembayaran ${tx.name} akan dihapus. Tindakan ini tidak dapat dibatalkan.`,()=>{if(tx.type==='dine'){let idx=tables.findIndex(t=>t.id===tx.id);tables[idx]=newTx(tx.id,tx.name,'dine');tables[idx].started=null;}else takeaways=takeaways.filter(t=>t.id!==tx.id);current=null;document.getElementById('detailSection').classList.add('hidden');document.getElementById(section==='dine'?'dineSection':'takeSection').classList.remove('hidden');renderAll();toast('Transaksi dikosongkan.')})}
+function confirmDialog(title,msg,yes){modalAction=yes;document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal"><h3>${title}</h3><p>${msg}</p><div class="modal-actions"><button class="btn light" onclick="closeModal()">Batal</button><button class="btn danger" onclick="doModal()">Ya, lanjutkan</button></div></div></div>`}
+function closeModal(){modalAction=null;document.getElementById('modalRoot').innerHTML=''}
+function doModal(){let fn=modalAction;closeModal();if(fn)fn()}
+function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),2300)}
+function updateClock(){let d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString('id-ID',{hour12:false});document.getElementById('date').textContent=d.toLocaleDateString('id-ID',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});if(current)renderAll();else{renderTables();renderTakeaways()}}
+renderAll();updateClock();setInterval(updateClock,1000);
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Service worker tidak aktif:',e)))}
+let deferredPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+</script>
+</body></html>

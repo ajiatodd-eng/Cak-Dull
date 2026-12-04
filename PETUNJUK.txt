@@ -1,0 +1,28 @@
+# WARUNG CAK DULL V2
+
+## Isi folder
+- `index.html` — aplikasi kasir.
+- `manifest.webmanifest` — identitas PWA.
+- `sw.js` — service worker dan cache aplikasi.
+- `icon-192.png`, `icon-512.png` — ikon aplikasi.
+
+## Menjalankan untuk uji coba
+1. Ekstrak ZIP.
+2. Buka `index.html` di browser untuk mencoba fungsi kasir.
+3. Pada mode `file://`, fitur PWA/offline service worker tidak aktif. Ini normal.
+
+## Instalasi sebagai aplikasi Android (PWA)
+1. Unggah seluruh isi folder ke hosting yang mendukung HTTPS (misalnya GitHub Pages, Netlify, atau hosting web sendiri).
+2. Buka alamat HTTPS tersebut di Chrome Android.
+3. Pilih menu Chrome (⋮), lalu pilih **Install app** atau **Tambahkan ke layar utama**.
+4. Jalankan dari ikon Warung Cak Dull.
+
+## Berbagi ke HP lain
+Bagikan tautan HTTPS hasil hosting. Pengguna lain membuka tautan itu melalui Chrome Android dan memasangnya melalui menu Install app / Tambahkan ke layar utama.
+
+## Catatan penting
+- Aplikasi ini tidak memakai database, backend, login, maupun penyimpanan transaksi permanen.
+- Transaksi tersimpan di memori halaman. Menutup aplikasi sepenuhnya atau memuat ulang halaman akan menghapus transaksi aktif.
+- Service worker hanya melakukan cache aset aplikasi; tidak menyimpan transaksi.
+- Nomor antrean bungkus dibuat berurutan selama sesi halaman berjalan dan akan mulai lagi dari B001 setelah halaman dimuat ulang.
+- Untuk pengalaman PWA, hosting HTTPS wajib. Membuka file HTML langsung hanya untuk uji fungsi dasar.
