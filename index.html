@@ -33,7 +33,7 @@
   </section>
 </main><div class="toast" id="toast"></div>
 <script>
-const menus={rice:[['Nasi Bebek',20000],['Nasi Ayam Paha',18000],['Nasi Ayam Dada',20000],['Nasi Setengah',3000],['Nasi',6000]],side:[['Bebek',15000],['Ayam Paha',13000],['Ayam Dada',15000],['Hati Ampela',8000],['Kepala Bebek',8000]],drink:[['Es Jeruk',5000],['Es Teh (Gelas)',3000],['Es Teh Besar',5000]]};
+const menus={rice:[['Nasi Bebek',20000],['Nasi Ayam Paha',18000],['Nasi Ayam Dada',20000],['Nasi Setengah',4000],['Nasi',6000]],side:[['Bebek',15000],['Ayam Paha',13000],['Ayam Dada',15000],['Hati Ampela',8000],['Kepala Bebek',8000]],drink:[['Es Jeruk',5000],['Es Teh (Gelas)',3000],['Es Teh Besar',5000]]};
 const state={orders:new Map(),received:null,undo:[]};const $=id=>document.getElementById(id);const rupiah=n=>'Rp'+Math.max(0,n).toLocaleString('id-ID');const total=()=>[...state.orders.values()].reduce((s,x)=>s+x.price*x.qty,0);const count=()=>[...state.orders.values()].reduce((s,x)=>s+x.qty,0);
 function snapshot(){state.undo.push({orders:[...state.orders.entries()].map(([k,v])=>[k,{...v}]),received:state.received});if(state.undo.length>30)state.undo.shift()}
 function add(name,price){snapshot();let x=state.orders.get(name);if(x)x.qty++;else state.orders.set(name,{price,qty:1});state.received=null;render();if(navigator.vibrate)navigator.vibrate(12)}
